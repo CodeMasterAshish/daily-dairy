@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Diary</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <h1>My Diary</h1>
+    <p>A private space for your thoughts</p>
+  </div>
+
+  <div class="stats" id="statsBar"></div>
+
+  <div class="panel">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('write')" id="tab-write">✏️ Write</button>
+      <button class="tab" onclick="switchTab('entries')" id="tab-entries">📖 Entries</button>
+    </div>
+
+    <!-- WRITE TAB -->
+    <div class="panel-body" id="view-write">
+      <div class="write-meta">
+        <div class="date-display" id="currentDate"></div>
+        <div class="mood-selector" id="moodSelector"></div>
+      </div>
+      <input class="entry-title" type="text" id="entryTitle" placeholder="Give this entry a title…" maxlength="100" />
+      <textarea class="entry-body" id="entryBody" placeholder="What's on your mind today?"></textarea>
+      <div class="write-actions">
+        <span class="word-count" id="wordCount">0 words</span>
+        <button class="btn btn-secondary" onclick="clearEditor()">Clear</button>
+        <button class="btn btn-primary" onclick="saveEntry()">Save Entry</button>
+      </div>
+    </div>
+
+    <!-- ENTRIES TAB -->
+    <div class="panel-body" id="view-entries" style="display:none;">
+      <div id="entries-list-view">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search your entries…" oninput="renderEntries()" />
+        </div>
+        <div class="filter-row" id="moodFilter"></div>
+        <div class="entries-list" id="entriesList"></div>
+      </div>
+      <div id="entry-detail-view" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
